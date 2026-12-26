@@ -1,0 +1,85 @@
+# Third-party notices
+
+Ember's code, model and documents are copyright (c) 2026 LowMesh LLC and licensed as the [LICENSE](LICENSE) file
+says. This page lists what comes from others, and what the model learned from.
+
+## Inside this repository
+
+### GTCRN (the noise filter)
+
+The part `filter` of `model/ember.e2m` holds the weights of GTCRN, a small speech enhancement network, converted
+to the engine's format. `src/e2_filter.inl` computes that network.
+
+- Source: <https://github.com/Xiaobin-Rong/gtcrn> (the streaming model `gtcrn_simple.onnx`)
+- Paper: Xiaobin Rong et al., "GTCRN: A Speech Enhancement Model Requiring Ultralow Computational Resources",
+  ICASSP 2024
+- Licence: MIT
+
+```
+MIT License
+
+Copyright (c) 2024 Rong Xiaobin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### The sample recording
+
+`samples/speech.wav` is the recording `1272-128104-0000` of the LibriSpeech corpus (set `dev-clean`), unchanged
+but for the file format. `samples/speech_ember.wav` is the same recording after Ember.
+
+- LibriSpeech (c) 2014 by Vassil Panayotov, licensed under
+  [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+- <https://www.openslr.org/12/>
+
+## What the model learned from
+
+No recording is part of this repository except the sample above. The networks in `model/ember.e2m` were trained
+by LowMesh with the following material.
+
+### LibriSpeech
+
+Read English speech from audiobooks (the set `train-clean-100`), with its texts.
+
+- V. Panayotov, G. Chen, D. Povey and S. Khudanpur, "LibriSpeech: an ASR corpus based on public domain audio
+  books", ICASSP 2015
+- LibriSpeech (c) 2014 by Vassil Panayotov, licensed under
+  [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+- <https://www.openslr.org/12/>
+
+### MUSAN
+
+Read speech in several languages (the part `speech/librivox`) and noise recordings (the part
+`noise/free-sound`). The corpus marks both parts as public domain.
+
+- D. Snyder, G. Chen and D. Povey, "MUSAN: A Music, Speech, and Noise Corpus", arXiv:1510.08484, 2015
+- The corpus is offered under
+  [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
+- <https://www.openslr.org/17/>
+
+### Whisper
+
+During training, the encoder of OpenAI's speech recogniser Whisper (the model `base`) judged how well speech
+could still be understood. Nothing of Whisper is in this repository.
+
+- <https://github.com/openai/whisper>, MIT License, Copyright (c) 2022 OpenAI
+
+### GTCRN
+
+The noise filter named above also cleaned part of the training recordings.

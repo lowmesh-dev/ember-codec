@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.e2m binary
+*.wav binary
+*.ember binary

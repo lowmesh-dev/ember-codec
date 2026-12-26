@@ -1,0 +1,17 @@
+# build output
+/build/
+/build-*/
+/out/
+CMakeUserPresets.json
+
+# what the tool writes while trying things out
+*.ember
+/heard*.wav
+/plain*.wav
+/out*.wav
+
+# editors, Python
+.vscode/
+.idea/
+__pycache__/
+*.pyc
